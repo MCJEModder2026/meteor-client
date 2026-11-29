@@ -43,6 +43,12 @@ jobs:
       - name: Build
         run: ./gradlew build -Pcommit=${{ github.sha }} -Pbuild_number=${{ steps.build-number.outputs.number }}
 
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mod-build
+          path: build/libs/*.jar
+          if-no-files-found: error
+
       - name: Webhook Failure
         if: ${{ failure() }}
         run: |
